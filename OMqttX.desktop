@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OMqttX
+GenericName=Offline MQTT Broker Config Auditor
+Comment=Offline MQTT broker configuration auditor — Mosquitto, EMQX, HiveMQ CE, VerneMQ, NATS; listeners, auth, TLS, ACLs & topic simulator; CWE/ATT&CK/ATT&CK-ICS, A–F grade & SARIF
+Exec=x-terminal-emulator -e bash -c "OMqttX; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OScan;
+Keywords=OMqttX;owlsec;mqtt;mosquitto;emqx;hivemq;vernemq;nats;broker;acl;audit;
+StartupNotify=true
