@@ -19,8 +19,7 @@ Mosquitto · EMQX · HiveMQ CE · VerneMQ · NATS · listeners · auth · TLS ·
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only brokers you own or are
-> explicitly permitted to assess.
+> ⚠️ **AUTHORISED USE ONLY** — Audit only brokers you own or are explicitly permitted to assess. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -60,6 +59,12 @@ offline.
 - **Hardened templates** per broker (`--template`), rule catalogue
 - **Self-test** (`--demo`) with insecure fixtures
 - Interactive menu-driven TUI and a full non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
