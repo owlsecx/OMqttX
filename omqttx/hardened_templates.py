@@ -10,6 +10,11 @@ from .rule_catalogue import RULES
 
 # ═══════════════════════════════════════════════════════════════
 # HARDENED TEMPLATES   (@D@ = installation base directory)
+#
+# @BCRYPT_HASH@ marks where a bcrypt hash goes. Generate a fresh one for
+# each user before deploying, e.g.  nats server passwd  (or
+# htpasswd -bnBC 11 "" "<password>" | tr -d ':\n'), and never reuse a
+# hash between users or installations.
 # ═══════════════════════════════════════════════════════════════
 
 
@@ -130,6 +135,8 @@ allow_register_during_netsplit = off
 log.console.level = info
 """),
     "nats": ("nats-server.conf", """# OMqttX hardened NATS server configuration
+# Replace every @BCRYPT_HASH@ with a fresh bcrypt hash before deploying.
+# Generate one per user with:  nats server passwd
 listen: 0.0.0.0:4222
 http: "127.0.0.1:8222"
 max_payload: 1MB
@@ -139,12 +146,12 @@ tls { cert_file: "@D@/nats/certs/server.pem", key_file: "@D@/nats/certs/server-k
 accounts {
   APP: {
     users: [
-      { user: sensor, password: "$2a$11$W2zko751KUvVy59mUTWmpOdWjpEm5qhcCZRd05GjI/sSOT.xtiHyG",
+      { user: sensor, password: "@BCRYPT_HASH@",
         permissions: { publish: ["telemetry.>"], subscribe: ["cmd.sensor.>"] } }
     ]
     jetstream: { max_mem: 512M, max_file: 10G }
   }
-  SYS: { users: [ { user: sys, password: "$2a$11$DRA0o9U7z3V6SK0KJmBxWuQ3Q0gUt3v2KQ5B9Vk1v9QJvA3Q9W1lW" } ] }
+  SYS: { users: [ { user: sys, password: "@BCRYPT_HASH@" } ] }
 }
 system_account: SYS
 jetstream { store_dir: "@D@/nats/js", max_mem: 1G, max_file: 20G }
@@ -152,7 +159,7 @@ cluster {
   name: c1
   listen: 10.0.0.5:6222
   tls { cert_file: "@D@/nats/certs/route.pem", key_file: "@D@/nats/certs/route-key.pem", ca_file: "@D@/nats/certs/ca.pem", verify: true }
-  authorization { user: route, password: "$2a$11$Q1lqrwpVJm1O7tq0hDVw3uYwYSLm0d3Bbx2C9zBzM0nBz1nLzI2kS" }
+  authorization { user: route, password: "@BCRYPT_HASH@" }
 }
 """),
 }
