@@ -8,7 +8,7 @@ version = "1.0"
 description = "Offline MQTT broker configuration auditor — Eclipse Mosquitto, EMQX (HOCON), HiveMQ CE (XML), VerneMQ and NATS; models listeners, auth, TLS, ACLs (with a topic-match simulator), password files and bridges, flagging anonymous access, plaintext listeners, weak TLS and permissive ACLs with CWE/ATT&CK (incl. ICS), A–F grade and SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["mqtt", "mosquitto", "emqx", "hivemq", "vernemq", "nats", "broker", "acl", "audit", "owlsec"]
 classifiers = [
