@@ -281,6 +281,4 @@ def lno(lines: Dict[str, int], *paths: str) -> int:
     return 0
 
 def _is_var(v: Any) -> bool:
-    if isinstance(v, str) and v == "@BCRYPT_HASH@":
-        return True  # placeholder left in the hardened NATS template
     return isinstance(v, str) and (v.startswith("${") or v.startswith("$") and re.fullmatch(r"\$[A-Za-z_]\w*", v) is not None)

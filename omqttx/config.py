@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists
 from pathlib import Path
 from typing import Any, Dict
 import json
@@ -15,6 +16,7 @@ _APP_DIR      = Path.home() / "OMqttX"
 _CONFIG_FILE  = _APP_DIR / "config.json"
 
 _DEFAULT_CONFIG: Dict[str, Any] = {
+    "accept_file":       "",
     "min_severity":     "info",
     "fail_on":          "none",
     "mosquitto_major":  2,
@@ -30,7 +32,7 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
 def load_config() -> Dict[str, Any]:
     cfg = dict(_DEFAULT_CONFIG)
     try:
-        if _CONFIG_FILE.exists():
+        if path_exists(_CONFIG_FILE):
             with open(_CONFIG_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict):

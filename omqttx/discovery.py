@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Dict, List, Optional
 import os
@@ -51,7 +52,7 @@ def discover(root: Path, limit: Optional[int] = None) -> Dict[str, List[Path]]:
         for f in fn:
             p = dpp / f
             k = sniff_kind(p)
-            if k and p.is_file():
+            if k and path_is_file(p):
                 if k == "mosquitto" and any(x == "conf.d" for x in p.parts):
                     continue
                 found[k].append(p)

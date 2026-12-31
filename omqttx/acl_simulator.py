@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -20,7 +21,7 @@ def acl_from_mosquitto(ctx: Ctx, conf_path: Path) -> Optional[Path]:
         return None
     for v, _n, _f in conf.multi.get("acl_file", []):
         p = ctx.real(v, conf_path.parent)
-        if p.is_file():
+        if path_is_file(p):
             return p
     return None
 

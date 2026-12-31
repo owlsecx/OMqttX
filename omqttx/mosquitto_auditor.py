@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
@@ -146,7 +147,7 @@ def audit_mosquitto(ctx: Ctx, path: Path) -> Dict[str, Any]:
         loc = conf.get("persistence_location", "")
         if loc and CONFIG.get("check_perms", True):
             rp = ctx.real(loc, base)
-            if rp.exists() and (is_world_readable(rp) or is_world_writable(rp) or is_group_writable(rp)):
+            if path_exists(rp) and (is_world_readable(rp) or is_world_writable(rp) or is_group_writable(rp)):
                 ff.append(finding("OMX-027", "persistence_location " + loc + " mode " + mode_str(rp), disp,
                                   conf.globals["persistence_location"][1]))
     # limits / logging

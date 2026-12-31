@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 import re
@@ -26,7 +27,7 @@ def audit_password_file(ctx: Ctx, path: str, base: Path, cfg_disp: str, line: in
     ff: List[Dict[str, Any]] = []
     rp = ctx.real(path, base)
     stats: Dict[str, Any] = {"users": 0, "pbkdf2": 0, "sha512": 0, "plaintext": 0}
-    if not rp.is_file():
+    if not path_is_file(rp):
         ff.append(finding("OMX-004", "password_file " + path + " not found", cfg_disp, line))
         return ff, stats
     disp = ctx.display(rp)

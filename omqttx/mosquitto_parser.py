@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -95,7 +96,7 @@ def parse_mosquitto(ctx: Ctx, path: Path, conf: Optional[MqConf] = None, depth: 
             continue
         if k == "include_dir":
             d = ctx.real(v, path.parent)
-            if depth < 4 and d.is_dir():
+            if depth < 4 and path_is_dir(d):
                 for f in sorted(d.glob("*.conf")):
                     try:
                         parse_mosquitto(ctx, f, conf, depth + 1)

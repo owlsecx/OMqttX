@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_entries, path_exists, path_is_dir
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import re
@@ -32,7 +33,7 @@ def _xt(el: Optional[ET.Element], path: str, default: str = "") -> str:
 
 def _hivemq_extensions(path: Path) -> Optional[Path]:
     for cand in (path.parent.parent / "extensions", path.parent / "extensions"):
-        if cand.is_dir():
+        if path_is_dir(cand):
             return cand
     return None
 
@@ -95,8 +96,8 @@ def audit_hivemq(ctx: Ctx, path: Path) -> Dict[str, Any]:
     if ext is None:
         ff.append(finding("OMX-066", "no extensions/ directory beside " + disp, disp))
     else:
-        exts = sorted(p for p in ext.iterdir() if p.is_dir())
-        active = [p.name for p in exts if not (p / "DISABLED").exists()]
+        exts = sorted(p for p in path_entries(ext) if path_is_dir(p))
+        active = [p.name for p in exts if not path_exists(p / "DISABLED")]
         summary["extensions"] = ", ".join(active) or "none"
         if "hivemq-allow-all-extension" in active:
             ff.append(finding("OMX-060", ctx.display(ext / "hivemq-allow-all-extension") + " has no DISABLED marker", disp))

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import re
@@ -70,7 +71,7 @@ def read_text(p: Path, limit: int = 4 * 1024 * 1024) -> str:
 
 def check_config_perms(p: Path, disp: str, has_secrets: bool) -> List[Dict[str, Any]]:
     ff: List[Dict[str, Any]] = []
-    if not CONFIG.get("check_perms", True) or not p.exists():
+    if not CONFIG.get("check_perms", True) or not path_exists(p):
         return ff
     if is_world_writable(p) or is_group_writable(p):
         ff.append(finding("OMX-110", "mode " + mode_str(p), disp,
@@ -84,7 +85,7 @@ def check_key_file(ctx: Ctx, path: str, base: Path, disp: str, line: int, kind: 
     rp = ctx.real(path, base)
     if not str(path).strip():
         return ff
-    if not rp.exists():
+    if not path_exists(rp):
         ff.append(finding("OMX-113", kind + " " + path + " not found", disp, line))
         return ff
     if kind in ("keyfile", "key_file", "keystore") and CONFIG.get("check_perms", True):

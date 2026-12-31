@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .ui_primitives import warn
 from typing import Any, Dict, List, Optional, Set
 
 from .audit_scoring import grade_color
@@ -89,6 +90,14 @@ def render_result(result: Dict[str, Any], verbose: bool = True) -> None:
                          str(sc["counts"]["high"]), str(sc["counts"]["medium"])])
         table(["Target", "Role", "Grade", "Score", "Crit", "High", "Med"], rows, max_col=50)
         render_score(result["overall"], "Overall")
+    if result.get("accepted"):
+        section("Accepted, not counted (" + str(len(result["accepted"])) + ")")
+        for f in result["accepted"]:
+            print("  │ " + color(f["rule"], C.DIM) + "  " + f["title"] + color("  " + f["file"], C.DIM))
+            print("  │      " + color("reason: ", C.DIM) + f["reason"]
+                  + (color("  until " + f["expires"], C.DIM) if f["expires"] else ""))
+    for note in result.get("notes") or []:
+        warn(note)
     print()
 
 def top_actions(result: Dict[str, Any], n: int = 5) -> List[Dict[str, Any]]:

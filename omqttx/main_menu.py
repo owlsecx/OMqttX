@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .interactive_modules import module_compare
 import sys
 import time
 
@@ -28,6 +29,7 @@ _MENU_ITEMS = [
     ("11", C.BLUE,    "Explain Rule",        "why it matters & how to fix"),
     ("12", C.BLUE,    "Hardened Templates",  "secure baseline configs"),
     ("13", C.BLUE,    "Demo / Self-test",    "weak vs hardened sets"),
+    ("C",  C.CYAN,    "Compare Reports",      "what is new, what was resolved"),
     ("S",  C.YELLOW,  "Settings",            "severity floor, perms, secrets ..."),
     ("A",  C.YELLOW,  "About",               "version & coverage"),
     ("X",  C.RED,     "Exit",                ""),
@@ -47,7 +49,7 @@ _DISPATCH = {
     "11": module_explain,
     "12": module_hardening_template,
     "13": module_demo,
-    "S":  module_settings,
+    "C": module_compare, "S":  module_settings,
     "A":  module_about,
 }
 

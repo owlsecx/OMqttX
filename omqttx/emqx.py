@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import re
@@ -26,7 +27,7 @@ def _emqx_resolve(ctx: Ctx, raw: str, base: Path) -> Path:
 def _emqx_acl_check(ctx: Ctx, path: Path, disp: str, line: int, rules_text: Optional[str] = None) -> List[Dict[str, Any]]:
     ff: List[Dict[str, Any]] = []
     if rules_text is None:
-        if not path.is_file():
+        if not path_is_file(path):
             ff.append(finding("OMX-009", "authorization file source " + str(path) + " not found", disp, line))
             return ff
         try:
@@ -105,7 +106,7 @@ def audit_emqx(ctx: Ctx, path: Path) -> Dict[str, Any]:
                 ff.extend(_emqx_acl_check(ctx, base, disp, lno(lines, "authorization.sources"), s["rules"]))
             else:
                 p = _emqx_resolve(ctx, str(s.get("path", "${EMQX_ETC_DIR}/acl.conf")), base)
-                if p.is_file() or not s.get("_implicit"):
+                if path_is_file(p) or not s.get("_implicit"):
                     ff.extend(_emqx_acl_check(ctx, p, disp, lno(lines, "authorization.sources")))
     dp = hget(d, "dashboard.default_password")
     du = hget(d, "dashboard.default_username", "admin")

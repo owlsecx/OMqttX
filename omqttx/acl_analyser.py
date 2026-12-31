@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 import grp
@@ -213,7 +214,7 @@ def audit_acl_text(text: str, disp: str, anon_allowed: Optional[bool] = None) ->
 def audit_acl_file(ctx: Ctx, path: str, base: Path, cfg_disp: str, line: int,
                    anon_allowed: Optional[bool]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     rp = ctx.real(path, base)
-    if not rp.is_file():
+    if not path_is_file(rp):
         return [finding("OMX-009", "acl_file " + path + " not found", cfg_disp, line)], {}
     disp = ctx.display(rp)
     try:
