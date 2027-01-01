@@ -19,7 +19,7 @@ Mosquitto · EMQX · HiveMQ CE · VerneMQ · NATS · listeners · auth · TLS ·
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only brokers you own or are
+> ⚠️ **AUTHORISED USE ONLY** Audit only brokers you own or are
 > explicitly permitted to assess.
 
 ## 📌 Overview
